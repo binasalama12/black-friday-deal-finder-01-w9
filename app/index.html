@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Command — live Black Friday price command</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+<header class="war-head">
+  <div class="war-title">
+    <h1>PRICE&nbsp;COMMAND</h1>
+    <p>Black Friday price command. Every price below was read at the store and cross-checked before it reached this board. <span id="checked-note"></span></p>
+  </div>
+  <div class="war-stats" id="stats"></div>
+</header>
+
+<section class="toolbar" aria-label="Deal filters">
+  <div class="toolbar-row">
+    <input id="q" type="search" placeholder="SEARCH THE BOARD — product / brand / store" autocomplete="off" aria-label="Search deals">
+    <select id="store" aria-label="Store"></select>
+    <select id="verdict" aria-label="Verdict">
+      <option value="">ALL SIGNALS</option>
+      <option value="NEW LOW">NEW LOW</option>
+      <option value="STRONG">STRONG</option>
+      <option value="ROUTINE">ROUTINE</option>
+      <option value="INFLATED">INFLATED</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="discount">SORT: DROP %</option>
+      <option value="savings">SORT: SAVING $</option>
+      <option value="price-low">SORT: PRICE ↑</option>
+      <option value="price-high">SORT: PRICE ↓</option>
+      <option value="verdict">SORT: SIGNAL</option>
+    </select>
+  </div>
+  <div class="toolbar-row">
+    <div class="chips" id="cats"></div>
+    <label class="slider-box">MIN DROP <input id="mindisc" type="range" min="0" max="70" step="5" value="0"> <b id="mindisc-val">0%</b></label>
+  </div>
+</section>
+
+<main>
+  <p class="count-line" id="count-line"></p>
+  <div class="board" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h2>NO CONTACT</h2>
+    <p>No deals on the board match that filter. Widen the sweep and re-scan.</p>
+    <button id="reset" type="button">RE-SCAN FULL BOARD</button>
+  </div>
+</main>
+
+<footer>
+  <p><b>SIGNAL KEY.</b> NEW LOW — lowest price a tracker or our cross-store check has seen. STRONG — a real cut at the best street price.
+  ROUTINE — a discount that repeats in most sales. INFLATED — the “was” price is an anchor the product rarely sells at; judge the street price.</p>
+  <p>Prices were read at the stores and deal sources named on each row on the date shown. Prices change and stock sells out; the store's price at checkout is final.</p>
+</footer>
+</body>
+</html>
